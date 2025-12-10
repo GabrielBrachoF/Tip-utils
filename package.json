@@ -1,0 +1,18 @@
+{
+  "name": "tip-utils",
+  "version": "1.0.0",
+  "description": "Utilidades para cálculo de propinas",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": ["tips", "calculator", "utils"],
+  "author": "SU_NOMBRE",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.1.3",
+    "@types/node": "^18.16.0"
+  }
+}
