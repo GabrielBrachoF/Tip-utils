@@ -6,6 +6,7 @@ exports.calculateTotal = calculateTotal;
 exports.splitBill = splitBill;
 exports.suggestTipPercentage = suggestTipPercentage;
 exports.formatCurrency = formatCurrency;
+exports.quickTip = quickTip;
 function calculateTip(billAmount, tipPercentage) {
     const tip = billAmount * (tipPercentage / 100);
     return Math.round(tip * 100) / 100; // Redondear a 2 decimales
@@ -34,4 +35,14 @@ function formatCurrency(amount, currency = 'USD') {
         style: 'currency',
         currency: currency
     }).format(amount);
+}
+/**
+ * Calcula propina rápida (redondea el total a un número "bonito")
+ * @param billAmount - Monto de la cuenta
+ * @param tipPercentage - Porcentaje de propina
+ * @returns Total redondeado al siguiente múltiplo de 5
+ */
+function quickTip(billAmount, tipPercentage) {
+    const total = calculateTotal(billAmount, tipPercentage);
+    return Math.ceil(total / 5) * 5; // Redondea al siguiente múltiplo de 5
 }

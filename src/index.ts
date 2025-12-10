@@ -33,3 +33,13 @@ export function formatCurrency(amount: number, currency: string = 'USD'): string
         currency: currency
     }).format(amount);
 }
+/**
+ * Calcula propina rápida (redondea el total a un número "bonito")
+ * @param billAmount - Monto de la cuenta
+ * @param tipPercentage - Porcentaje de propina
+ * @returns Total redondeado al siguiente múltiplo de 5
+ */
+export function quickTip(billAmount: number, tipPercentage: number): number {
+    const total = calculateTotal(billAmount, tipPercentage);
+    return Math.ceil(total / 5) * 5; // Redondea al siguiente múltiplo de 5
+}
